@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LIG D&amp;A 출장 규정 대시보드</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">출장관리규정 기준</p>
+          <h1>LIG D&amp;A 출장 규정 대시보드</h1>
+        </div>
+        <div class="doc-badge">
+          <span id="docVersion">v3.2</span>
+          <strong id="effectiveDate">2025년 4월 1일 적용</strong>
+        </div>
+      </header>
+
+      <section class="meta-grid" aria-label="문서 정보">
+        <article>
+          <span>문서번호</span>
+          <strong id="documentNumber"></strong>
+        </article>
+        <article>
+          <span>관리부서</span>
+          <strong id="department"></strong>
+        </article>
+        <article>
+          <span>최종개정</span>
+          <strong id="lastRevisedDate"></strong>
+        </article>
+        <article>
+          <span>보안등급</span>
+          <strong id="securityGrade"></strong>
+        </article>
+      </section>
+
+      <section class="control-panel" aria-label="출장 기준 조회">
+        <div class="segmented" role="group" aria-label="출장 유형">
+          <button type="button" class="active" data-travel-type="domestic">국내출장</button>
+          <button type="button" data-travel-type="overseas">해외출장</button>
+        </div>
+        <label class="grade-control" for="gradeSelect">
+          <span>직급</span>
+          <select id="gradeSelect"></select>
+        </label>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel summary-panel">
+          <div class="panel-title">
+            <span>현재 조회 기준</span>
+            <strong id="summaryTitle"></strong>
+          </div>
+          <div class="metric-row">
+            <div>
+              <span id="lodgingPrimaryLabel"></span>
+              <strong id="lodgingPrimaryAmount"></strong>
+            </div>
+            <div>
+              <span id="lodgingSecondaryLabel"></span>
+              <strong id="lodgingSecondaryAmount"></strong>
+            </div>
+            <div>
+              <span>일비</span>
+              <strong id="dailyFullDay"></strong>
+            </div>
+            <div>
+              <span id="dailyShortLabel"></span>
+              <strong id="dailyShortTrip"></strong>
+            </div>
+          </div>
+          <p id="lodgingNote" class="note"></p>
+          <p id="dailyNote" class="note"></p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-title">
+            <span>승인 기준</span>
+            <strong id="approvalHeadline"></strong>
+          </div>
+          <p id="approvalEmergency" class="note"></p>
+          <div id="travelGuide" class="guide-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-title">
+            <span>정산 체크</span>
+            <strong id="settlementDeadline"></strong>
+          </div>
+          <ul id="documentList" class="check-list"></ul>
+        </article>
+
+        <article class="panel alert-panel">
+          <div class="panel-title">
+            <span>관리자 알림</span>
+            <strong>검토 포인트</strong>
+          </div>
+          <ul id="specialRuleList" class="compact-list"></ul>
+        </article>
+
+        <article class="panel revision-panel">
+          <div class="panel-title">
+            <span>개정 이력</span>
+            <strong>정책 변경 추적</strong>
+          </div>
+          <div id="revisionList" class="timeline"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="src/policy-data.js"></script>
+    <script src="src/dashboard.js"></script>
+  </body>
+</html>
